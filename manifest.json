@@ -1,0 +1,17 @@
+{
+  "name": "AgriFlow BMS — Agriculture Business Management",
+  "short_name": "AgriFlow",
+  "description": "Mobile-first Business Management System for agricultural wholesalers, distributors and agri-input manufacturers.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F4EC",
+  "theme_color": "#1D5B38",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+
+# Dependencies (none in this static project)
+node_modules/
+
+# Build output (none — this is a static site)
+dist/
+build/
+
+# Env
+.env
+.env.local
