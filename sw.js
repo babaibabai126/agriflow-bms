@@ -1,6 +1,6 @@
 // AgriFlow BMS service worker — network-first for HTML (fresh updates),
 // cache-first for static assets, offline fallback to cached app shell.
-const VERSION = "agriflow-v1.0.0";
+const VERSION = "agriflow-v1.1.0";
 const SHELL = ["./", "./index.html", "./manifest.json",
   "icons/icon-192.png", "icons/icon-512.png", "icons/favicon.png"];
 

@@ -304,26 +304,86 @@ table.tbl .amt{font-weight:800}
   font-weight:600; z-index:80; opacity:0; pointer-events:none; transition:.25s; max-width:90vw; text-align:center}
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 
+/* desktop / mobile helpers */
+.mobile-only{display:block}
+.desktop-only{display:none}
+.sb-nav{scrollbar-width:none}
+.sb-nav::-webkit-scrollbar{display:none}
+
+/* compact KPI strip (desktop) */
+.kpi-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.kpi-mini-card{background:#fff; border-radius:var(--radius); box-shadow:var(--sh-card); padding:18px; display:flex; flex-direction:column; gap:10px; min-width:0}
+.kpi-mini-card.green{background:linear-gradient(135deg,var(--green),var(--green-d)); color:#fff}
+.kpi-mini-card .top{display:flex; justify-content:space-between; align-items:center}
+.kpi-mini-card .tile{width:42px;height:42px;border-radius:12px; display:grid;place-items:center}
+.kpi-mini-card .tile svg{width:21px;height:21px}
+.kpi-mini-card .v{font-size:24px; font-weight:800; line-height:1.05; letter-spacing:-.01em}
+.kpi-mini-card .cap{font-size:13px; color:var(--muted)}
+.kpi-mini-card.green .cap{color:rgba(255,255,255,.85)}
+.kpi-mini-card .chip{background:var(--amber); color:var(--ink); font-size:11px; font-weight:700; padding:4px 9px; border-radius:var(--pill)}
+
+/* dashboard grid + side panel */
+.dash-grid{display:grid; grid-template-columns:1.7fr 1fr; gap:20px; align-items:start}
+.dash-grid .col-main,.dash-grid .col-side{min-width:0}
+.panel-list .item{display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line)}
+.panel-list .item:last-child{border-bottom:none}
+.panel-list .item .tile{width:38px;height:38px;border-radius:10px; display:grid;place-items:center; flex:none}
+.panel-list .item .tile svg{width:18px;height:18px}
+.panel-list .item .it-main{flex:1; min-width:0}
+.panel-list .item .it-t{font-weight:700; font-size:14px}
+.panel-list .item .it-s{font-size:12px; color:var(--muted-2)}
+
+/* desktop topbar actions */
+.top-actions{display:flex; gap:10px; align-items:center}
+
+/* tab bar (employees etc.) */
+.tab-bar{display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; margin:0 -2px}
+.tab-bar::-webkit-scrollbar{height:4px}.tab-bar::-webkit-scrollbar-thumb{background:#C9CFC4;border-radius:4px}
+.tab-bar button{flex:none; padding:10px 18px; border-radius:var(--pill); background:#fff; font-weight:600; font-size:14px; box-shadow:var(--sh-card); white-space:nowrap; color:var(--body)}
+.tab-bar button.on{background:var(--green); color:#fff}
+
+/* attendance / payroll rows */
+.att-row{display:flex; align-items:center; gap:14px; padding:14px; background:#fff; border-radius:var(--radius); box-shadow:var(--sh-card); margin-bottom:10px}
+.att-row .av{width:44px;height:44px;border-radius:12px; background:var(--green-100); color:var(--green); font-weight:800; display:grid;place-items:center; flex:none}
+.att-row .mn{flex:1; min-width:0}
+.att-row .mn .t{font-weight:700}
+.att-row .mn .s{font-size:13px; color:var(--muted-2)}
+.pay-summary{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+@media(max-width:640px){ .pay-summary{grid-template-columns:1fr} }
+
+/* check-in hero */
+.checkin-hero{background:linear-gradient(135deg,var(--green),var(--green-d)); color:#fff; border-radius:var(--radius-l); padding:22px; box-shadow:var(--sh-card); margin-bottom:16px}
+.checkin-hero .lbl{font-size:14px; opacity:.9}
+.checkin-hero .tm{font-size:34px; font-weight:800; margin:4px 0 14px}
+.checkin-hero .acts{display:flex; gap:10px}
+
 /* desktop: sidebar visible, content padded */
 @media(min-width:1024px){
   .sb{transform:none; position:sticky; top:0; height:100dvh}
   .main{margin-left:var(--sb-w)}
-  .content{padding:32px 40px 48px; max-width:1280px}
-  .topbar{background:transparent; padding:0 0 8px}
+  .content{padding:24px 32px 40px; max-width:1440px}
+  .topbar{background:transparent; padding:0 0 14px; align-items:center}
   .bottomnav{display:none}
   .fab{display:none}
-  .kpi-track{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); overflow:visible; gap:16px}
+  .search-pill{max-width:360px}
+  .mobile-only{display:none !important}
+  .desktop-only{display:block !important}
+  .kpi-track{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); overflow:visible; gap:16px}
   .kpi-card{min-width:0}
   .kpi-dots{display:none}
-  .page-head h2{font-size:36px}
+  .page-head h2{font-size:34px}
   .row2{grid-template-columns:1fr 1fr}
   .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
   .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
   .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .dash-grid{grid-template-columns:1.7fr 1fr}
+  .kpi-strip{grid-template-columns:repeat(4,1fr)}
 }
 @media(min-width:768px) and (max-width:1023px){
   .kpi-card{min-width:300px}
   .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .kpi-strip{grid-template-columns:repeat(2,1fr)}
+  .dash-grid{grid-template-columns:1fr}
 }
 /* mobile drawer toggle button */
 .menu-btn{display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
@@ -387,6 +447,10 @@ table.tbl .amt{font-weight:800}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="globalSearch" placeholder="Search" oninput="onGlobalSearch(this.value)" />
       </label>
+      <button class="btn primary sm desktop-only" onclick="go('orders/new')" aria-label="New order">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        New order
+      </button>
       <button class="icon-btn" aria-label="Notifications" onclick="toast('No new notifications')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         <span class="dot"></span>
@@ -451,6 +515,7 @@ const I = {
   scan:'<path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M4 12h16"/>',
   back:'<path d="m15 18-6-6 6-6"/>',
   share:'<path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   print:'<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>',
   leaf:'<path d="M11 20A7 7 0 0 1 4 13c0-4 3-7 7-7"/><path d="M11 20c0-3 2-5 5-5"/><path d="M20 13c0 4-3 7-7 7"/>',
   download:'<path d="M12 4v11"/><path d="m7 12 5 5 5-5"/><path d="M5 20h14"/>',
@@ -517,7 +582,7 @@ const PERMS = {
   super_admin:{dashboard:{c:1,r:1,u:1,d:1},orders:{c:1,r:1,u:1,d:1},distributors:{c:1,r:1,u:1,d:1},invoices:{c:1,r:1,u:1,d:1},accounts:{c:1,r:1,u:1,d:1},employees:{c:1,r:1,u:1,d:1},inventory:{c:1,r:1,u:1,d:1},reports:{c:1,r:1,u:1,d:1}},
   accountant:{dashboard:{r:1},orders:{r:1},distributors:{r:1},invoices:{c:1,r:1,u:1,d:1},accounts:{c:1,r:1,u:1,d:1},employees:{r:1},inventory:{r:1},reports:{r:1}},
   sales_manager:{dashboard:{r:1},orders:{c:1,r:1,u:1},distributors:{c:1,r:1,u:1},invoices:{r:1},accounts:{r:1},employees:{r:1},inventory:{r:1},reports:{r:1}},
-  employee:{dashboard:{r:1},orders:{r:1},distributors:{r:1},invoices:{r:1},accounts:{r:1},employees:{r:1},inventory:{r:1},reports:{}}
+  employee:{dashboard:{r:1},orders:{r:1},distributors:{r:1},invoices:{r:1},accounts:{r:1},employees:{r:1},inventory:{},reports:{}}
 };
 function can(mod, op){ const p=PERMS[state.role]&&PERMS[state.role][mod]; return !!(p && p[op]); }
 function denyIf(mod, op){ if(!can(mod,op)){ toast('No permission: '+op+' on '+mod); return true; } return false; }
@@ -591,16 +656,27 @@ function seed(){
     {id:'a3',employeeId:'emp4',date:today(),checkIn:'08:55',checkOut:null,gps:'19.0948,74.7480'},
     {id:'a4',employeeId:'emp5',date:today(),checkIn:'09:00',checkOut:null,gps:'19.9975,73.7898'}
   ];
+  const leaves=[
+    {id:'lv1',employeeId:'emp2',date:'2026-12-01',from:'2026-12-08',to:'2026-12-09',type:'Casual',reason:'Family function',status:'Approved'},
+    {id:'lv2',employeeId:'emp3',date:'2026-12-04',from:'2026-12-10',to:'2026-12-12',type:'Sick',reason:'Fever, doctor advised rest',status:'Pending'},
+    {id:'lv3',employeeId:'emp4',date:'2026-11-28',from:'2026-12-01',to:'2026-12-02',type:'Earned',reason:'Personal work',status:'Approved'}
+  ];
+  const advances=[
+    {id:'adv1',employeeId:'emp2',amount:5000,date:'2026-11-15',reason:'Medical emergency'},
+    {id:'adv2',employeeId:'emp3',amount:3000,date:'2026-12-01',reason:'Personal'}
+  ];
   return {
-    version:1, company, user:{name:'Rajesh Kulkarni',initials:'RK'}, role:'super_admin',
-    employees, distributors, products, orders, invoices, transactions, attendance, audit:[]
+    version:2, company, user:{name:'Rajesh Kulkarni',initials:'RK'}, role:'super_admin',
+    employees, distributors, products, orders, invoices, transactions, attendance, leaves, advances, audit:[]
   };
 }
 function loadState(){
   let d=store.read();
-  if(!d){ d=seed(); store.save(d); }
+  if(!d || d.version!==2){ d=seed(); store.save(d); }
   state=d;
   if(!state.audit) state.audit=[];
+  if(!state.leaves) state.leaves=[];
+  if(!state.advances) state.advances=[];
 }
 
 /* ---------- Router ---------- */
@@ -608,6 +684,7 @@ const ROUTES={};
 function route(path, fn){ ROUTES[path]=fn; }
 function currentRoute(){ const h=location.hash.replace(/^#\/?/,'')||'dashboard'; return h; }
 function go(path){ location.hash='#/'+path.replace(/^\/+/,''); }
+function isDesktop(){ return window.innerWidth>=1024; }
 function render(){
   const r=currentRoute().split('?')[0];
   const fn=ROUTES[r]||ROUTES.dashboard;
@@ -620,7 +697,7 @@ function render(){
   });
   // fab visibility (list/index routes only, not new/edit/view sub-routes)
   const fabRoutes=['dashboard','orders','distributors','invoices','accounts','inventory','employees'];
-  const showFab = fabRoutes.includes(base) && r.indexOf('/')===-1;
+  const showFab = fabRoutes.includes(base) && r.indexOf('/')===-1 && !isDesktop();
   $('#fab').style.display = showFab ? 'grid':'none';
   window.scrollTo(0,0);
 }
@@ -636,27 +713,30 @@ function openDrawer(){ $('#sidebar').style.transform='translateX(0)'; $('#scrim'
 function closeDrawer(){ $('#sidebar').style.transform=''; $('#scrim').classList.remove('show'); }
 
 /* ---------- Build nav ---------- */
-const NAV=[
-  {r:'dashboard',l:'Dashboard',i:'home'},
-  {r:'orders',l:'Orders',i:'bag'},
-  {r:'distributors',l:'Distributors',i:'store'},
-  {r:'invoices',l:'Invoices',i:'doc'},
-  {r:'accounts',l:'Accounts',i:'wallet'},
-  {r:'employees',l:'Employees',i:'users'},
-  {r:'inventory',l:'Inventory',i:'box'},
-  {r:'reports',l:'Reports',i:'trend'},
-  {r:'more',l:'More',i:'more'}
+const NAV_ITEMS=[
+  {r:'dashboard',l:'Dashboard',i:'home',g:'Operations'},
+  {r:'orders',l:'Orders',i:'bag',g:'Operations'},
+  {r:'distributors',l:'Distributors',i:'store',g:'Operations'},
+  {r:'invoices',l:'Invoices',i:'doc',g:'Operations'},
+  {r:'accounts',l:'Accounts',i:'wallet',g:'Finance'},
+  {r:'reports',l:'Reports',i:'trend',g:'Finance'},
+  {r:'employees',l:'Employees',i:'users',g:'People & Stock'},
+  {r:'inventory',l:'Inventory',i:'box',g:'People & Stock'},
+  {r:'more',l:'More',i:'more',g:'System'}
 ];
+const NAV_GROUPS=['Operations','Finance','People & Stock','System'];
+function navVisible(r){ return r==='dashboard'||r==='more'||can(r,'r'); }
 function buildNav(){
   const sbNav=$('#sbNav'); let html='';
-  NAV.forEach(n=>{
-    if(n.r==='more'){ html+='<div class="grp-label">System</div>'; }
-    html+=`<a href="#/${n.r}" data-route="${n.r}" onclick="closeDrawer()">${svg(n.i)}<span>${n.l}</span></a>`;
+  NAV_GROUPS.forEach(g=>{
+    const items=NAV_ITEMS.filter(n=>n.g===g && navVisible(n.r));
+    if(!items.length) return;
+    html+=`<div class="grp-label">${g}</div>`;
+    items.forEach(n=>{ html+=`<a href="#/${n.r}" data-route="${n.r}" onclick="closeDrawer()">${svg(n.i)}<span>${n.l}</span></a>`; });
   });
   sbNav.innerHTML=html;
-  // bottom nav: only 5 (Home, Orders, Distributors, Accounts, More)
-  const bn=['dashboard','orders','distributors','accounts','more'];
-  $('#bottomNav').innerHTML=bn.map(r=>{ const n=NAV.find(x=>x.r===r); return `<a href="#/${r}" data-route="${r}"><span class="ic">${svg(n.i)}</span><span>${n.l}</span></a>`; }).join('');
+  const bn=['dashboard','orders','distributors','accounts','more'].filter(navVisible);
+  $('#bottomNav').innerHTML=bn.map(r=>{ const n=NAV_ITEMS.find(x=>x.r===r); return `<a href="#/${r}" data-route="${r}"><span class="ic">${svg(n.i)}</span><span>${n.l}</span></a>`; }).join('');
 }
 function buildUser(){
   $('#sbUser').innerHTML=`<div class="av">${esc(state.user.initials)}</div><div><div class="nm">${esc(state.user.name)}</div><div class="rl">${esc(ROLES[state.role].label)}</div></div>`;
@@ -730,7 +810,47 @@ route('dashboard', function(){
   const monthData=[92000,130000,78000,142000,118000,158000,96000,137000,168000,150000,110000,180000,158000,185000];
   const dayLbl=['23','24','25','26','27','28','29','30','1','2','3','4','5','6'];
 
-  // KPI cards
+  // shared "needs attention" data
+  const lowStockArr=k.lowStock.map(p=>({t:esc(p.name+' · '+p.packSize),s:`${p.stock} left, reorder at ${p.reorderLevel}`,cls:'red',icon:'box',pill:'Low stock'}));
+  const expLicArr=state.distributors.filter(d=>{const days=(new Date(d.licenseExpiry)-now)/86400000;return days>0&&days<=30;}).map(d=>{const days=Math.ceil((new Date(d.licenseExpiry)-now)/86400000);return {t:esc(d.agencyName),s:`Pesticide licence expires in ${days} days`,cls:'amber',icon:'doc',pill:'Renew'};});
+  const chequeArr=state.transactions.filter(t=>t.status==='Pending').map(t=>({t:`Cheque pending · ${distName(t.distributorId)}`,s:esc(t.particular),cls:'blue',icon:'doc',pill:inr(t.credit)}));
+  const attention=[...lowStockArr,...expLicArr,...chequeArr];
+  const pendingAppr=state.orders.filter(o=>o.status==='Pending Approval');
+
+  /* ============ DESKTOP ============ */
+  if(isDesktop()){
+    const strip=[
+      `<div class="kpi-mini-card green"><div class="top"><span class="lbl">Today's sales</span><span class="chip">+12%</span></div><div class="v">${inr(k.todaysSales)}</div><div class="cap">This month ${inr(k.monthSales)}</div></div>`,
+      `<div class="kpi-mini-card"><div class="top"><span class="lbl" style="color:var(--muted-2)">Pending orders</span><span class="tile amber">${svg('clock')}</span></div><div class="v">${inr(k.pendingVal)}</div><div class="cap">${k.pendingCount} awaiting approval</div></div>`,
+      `<div class="kpi-mini-card"><div class="top"><span class="lbl" style="color:var(--muted-2)">Receivables</span><span class="tile amber">${svg('rupee')}</span></div><div class="v">${inr(k.receivables)}</div><div class="cap">from ${state.distributors.length} distributors</div></div>`,
+      `<div class="kpi-mini-card"><div class="top"><span class="lbl" style="color:var(--muted-2)">Low stock</span><span class="tile red">${svg('box')}</span></div><div class="v">${k.lowStock.length} items</div><div class="cap">${k.fieldStaff} field staff checked in</div></div>`
+    ].join('');
+    const ordRows=state.orders.slice(0,8).map(o=>{const cls=orderChipClass(o.status);return `<tr>
+      <td><b>${esc(o.no)}</b></td><td>${esc(distName(o.distributorId))}</td><td class="muted">${fmtDate(o.date)}</td>
+      <td class="muted">${o.items.length} items</td><td class="amt">${inr(o.grandTotal)}</td>
+      <td><span class="pill ${cls}">${esc(shortStatus(o.status))}</span></td>
+      <td><div class="row-acts">${can('orders','u')?`<button class="e" onclick="editOrder('${o.id}')">${svg('edit')}</button>`:''}${can('orders','d')?`<button class="d" onclick="delOrder('${o.id}')">${svg('trash')}</button>`:''}</div></td></tr>`;}).join('');
+    const attPanel=attention.length?attention.map(a=>`<div class="item"><span class="tile ${a.cls}">${svg(a.icon)}</span><div class="it-main"><div class="it-t">${a.t}</div><div class="it-s">${a.s}</div></div><span class="pill ${a.cls}">${a.pill}</span></div>`).join(''):`<div class="empty" style="padding:20px">${svg('check')}<div>All clear</div></div>`;
+    $('#view').innerHTML=`
+      <div class="page-head"><div><h2>Namaste, ${esc(state.user.name.split(' ')[0])}</h2><p>${greeting} · ${ROLES[state.role].label}</p></div>
+        <div class="acts">${can('invoices','c')?`<button class="btn ghost sm" onclick="go('invoices/new')">${svg('doc')}New invoice</button>`:''}${can('distributors','c')?`<button class="btn ghost sm" onclick="go('distributors/new')">${svg('store')}Add distributor</button>`:''}</div></div>
+      <div class="kpi-strip" style="margin-bottom:20px">${strip}</div>
+      <div class="card" style="margin-bottom:20px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong>Daily sales trend</strong><span class="pill gray" style="font-size:11px">last 14 days</span></div>${barSVG(monthData,dayLbl,'#1E6B3C',13)}</div>
+      <div class="dash-grid">
+        <div class="col-main card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong>Recent orders</strong><a href="#/orders">View all →</a></div>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Order</th><th>Distributor</th><th>Date</th><th>Items</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>${ordRows||'<tr><td colspan="7">No orders</td></tr>'}</tbody></table></div>
+        </div>
+        <div class="col-side card">
+          <strong>Needs attention</strong>
+          <div class="panel-list" style="margin-top:6px">${attPanel}</div>
+          ${pendingAppr.length?`<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><div class="it-t" style="margin-bottom:4px">${pendingAppr.length} pending approvals</div>${pendingAppr.slice(0,3).map(o=>`<div class="item"><span class="tile amber">${svg('clock')}</span><div class="it-main"><div class="it-t">${esc(o.no)}</div><div class="it-s">${esc(distName(o.distributorId))} · ${inr(o.grandTotal)}</div></div></div>`).join('')}</div>`:''}
+        </div>
+      </div>`;
+    return;
+  }
+
+  /* ============ MOBILE ============ */
   const cards=[
     `<div class="kpi-card green">
       <div class="row"><span class="lbl">Today's sales</span><span class="chip">+12% vs yesterday</span></div>
@@ -762,54 +882,29 @@ route('dashboard', function(){
       <div class="sub" style="color:var(--muted)">below reorder level</div>
     </div>`
   ];
-
-  // needs attention
-  const lowStockItems=k.lowStock.map(p=>listCardHtml({
-    tile:'red', icon:'box', t:esc(p.name+' · '+p.packSize), s:`${p.stock} ${p.packSize.includes('bag')?'bags':'units'} left, reorder at ${p.reorderLevel}`,
-    right:`<span class="pill red">Low stock</span>`, kebab:false
-  })).join('');
-  const expLic=state.distributors.filter(d=>{
-    const days=(new Date(d.licenseExpiry)-now)/86400000;
-    return days>0 && days<=30;
-  }).map(d=>{
-    const days=Math.ceil((new Date(d.licenseExpiry)-now)/86400000);
-    return listCardHtml({tile:'amber', icon:'doc', t:esc(d.agencyName), s:`Pesticide licence expires in ${days} days`, right:`<span class="pill amber">Renew</span>`});
-  }).join('') || `<div class="empty" style="padding:16px">${svg('check')}<div>All licences valid</div></div>`;
-  const chequesPending=state.transactions.filter(t=>t.status==='Pending');
-  const chequeItems=chequesPending.map(t=>{
-    const d=distName(t.distributorId);
-    return listCardHtml({tile:'blue', icon:'doc', t:`Cheque pending · ${d}`, s:`${t.particular} · clearance due`, right:`<span class="pill blue">${inr(t.credit)}</span>`});
-  }).join('');
-
-  // recent orders
+  const lowStockItems=lowStockArr.map(a=>listCardHtml({tile:a.cls,icon:a.icon,t:a.t,s:a.s,right:`<span class="pill ${a.cls}">${a.pill}</span>`,kebab:false})).join('');
+  const expLic=expLicArr.map(a=>listCardHtml({tile:a.cls,icon:a.icon,t:a.t,s:a.s,right:`<span class="pill ${a.cls}">${a.pill}</span>`})).join('') || `<div class="empty" style="padding:16px">${svg('check')}<div>All licences valid</div></div>`;
+  const chequeItems=chequeArr.map(a=>listCardHtml({tile:a.cls,icon:a.icon,t:a.t,s:a.s,right:`<span class="pill ${a.cls}">${a.pill}</span>`})).join('');
   const recent=state.orders.slice(0,5).map(o=>{
-    const cls=o.status==='Confirmed'?'green':o.status==='Pending Approval'?'amber':o.status==='Dispatched'?'blue':o.status==='Delivered'?'teal':o.status==='Cancelled'?'red':'gray';
+    const cls=orderChipClass(o.status);
     return listCardHtml({tile:'green', icon:'bag', t:esc(o.no), s:esc(distName(o.distributorId)),
-      right:`<div class="amt">${inr(o.grandTotal)}</div><span class="pill ${cls}" style="margin-top:4px">${esc(o.status)}</span>`, kebab:true, onEdit:`editOrder('${o.id}')`, onDelete:`delOrder('${o.id}')`});
+      right:`<div class="amt">${inr(o.grandTotal)}</div><span class="pill ${cls}" style="margin-top:4px">${esc(shortStatus(o.status))}</span>`, kebab:true, onEdit:`editOrder('${o.id}')`, onDelete:`delOrder('${o.id}')`});
   }).join('');
-
   const greetingHtml=`<div style="padding:6px 0 4px"><div class="muted" style="font-size:15px;font-weight:500">${greeting}</div>
     <h2 style="margin:2px 0 0;font-size:30px;font-weight:800;letter-spacing:-.02em">Namaste, ${esc(state.user.name.split(' ')[0])}</h2></div>`;
-
   $('#view').innerHTML=`
     ${greetingHtml}
     <div class="kpi-track" id="kpiTrack">${cards.join('')}</div>
     <div class="kpi-dots" id="kpiDots">${cards.map((_,i)=>`<span class="${i===0?'on':''}"></span>`).join('')}</div>
-
     <div class="card" style="margin-top:6px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <strong>Daily sales</strong><span class="pill gray" style="font-size:11px">last 14 days</span>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><strong>Daily sales</strong><span class="pill gray" style="font-size:11px">last 14 days</span></div>
       ${barSVG(monthData, dayLbl, '#1E6B3C', 13)}
     </div>
-
     <div class="sec-head"><h3>Needs attention</h3><a href="#/inventory">View all</a></div>
     ${lowStockItems}${expLic}${chequeItems}
-
     <div class="sec-head"><h3>Recent orders</h3><a href="#/orders">View all</a></div>
     ${recent}
   `;
-  // carousel dots sync
   const track=$('#kpiTrack');
   track.addEventListener('scroll', ()=>{ const i=Math.round(track.scrollLeft/track.children[0].offsetWidth);
     $('#kpiDots').querySelectorAll('span').forEach((d,j)=>d.classList.toggle('on',j===i)); });
@@ -842,6 +937,14 @@ function swipeStart(e,wrap){ const t=e.touches[0]; _sx=t.clientX; _cur=wrap.quer
 function swipeEnd(e,wrap){ if(!_cur) return; const dx=e.changedTouches[0].clientX-_sx; if(dx<-60){ _cur.style.transform='translateX(-160px)'; _st=1; } else { _cur.style.transform=''; _st=0; } }
 function resetSwipe(wrap){ const inner=wrap.querySelector('.swipe-inner'); if(inner) inner.style.transform=''; }
 
+/* desktop table helper */
+function tbl(headers, bodyHTML){
+  return `<div class="tbl-wrap"><table class="tbl"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${bodyHTML||`<tr><td colspan="${headers.length}" style="text-align:center;color:var(--muted);padding:30px">No records</td></tr>`}</tbody></table></div>`;
+}
+function rowActs(editCall, delCall){
+  return `<div class="row-acts">${editCall?`<button class="e" onclick="${editCall}" aria-label="Edit">${svg('edit')}</button>`:''}${delCall?`<button class="d" onclick="${delCall}" aria-label="Delete">${svg('trash')}</button>`:''}</div>`;
+}
+
 /* ============================================================
    ORDERS
    ============================================================ */
@@ -855,22 +958,34 @@ route('orders', function(){
   const counts={All:state.orders.length};
   ORDER_STATUSES.forEach(s=>counts[s]=state.orders.filter(o=>o.status===s).length);
   const chips=['All','Pending Approval','Confirmed','Dispatched','Delivered','Draft','Cancelled']
-    .map(s=>`<button class="chip ${(_orderFilter===s)?'active':''}" onclick="_orderFilter='${s}';render()">${s}${counts[s]!=null?` <span class="ct">${counts[s]}</span>`:''}</button>`).join('');
-  const list=state.orders.filter(o=>_orderFilter==='All'||o.status===_orderFilter).map(o=>{
-    const cls=orderChipClass(o.status);
-    const itemsTxt=o.items.map(i=>`${i.name} x${i.qty}`).join(', ');
-    const overLimit=o.grandTotal>(dist(o.distributorId).creditLimit||0) && (o.status==='Pending Approval'||o.status==='Draft');
-    const warn=overLimit?`<div class="warn" style="margin-top:8px">${svg('warn')}<span>Exceeds credit limit by ${inr(o.grandTotal-dist(o.distributorId).creditLimit)}</span></div>`:'';
-    return listCardHtml({tile:'green',icon:'bag', t:`<span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="white-space:nowrap">${esc(o.no)}</span><span class="pill ${cls}">${esc(shortStatus(o.status))}</span></span>`,
-      s:`<div style="margin-top:3px">${esc(distName(o.distributorId))}</div><div style="margin-top:2px;color:var(--muted)">${esc(itemsTxt)}</div>${warn}`,
-      right:`<div class="muted" style="font-size:12px;display:flex;align-items:center;gap:4px;justify-content:flex-end">${svg('clock',14)}${fmtDate(o.expectedDelivery).replace(/ /g,'\u00a0')}</div><div class="amt" style="margin-top:4px">${inr(o.grandTotal)}</div>`,
-      kebab:true, onEdit:`editOrder('${o.id}')`, onDelete:`delOrder('${o.id}')`});
-  }).join('');
+    .map(s=>`<button class="chip ${(_orderFilter===s)?'active':''}" onclick="_orderFilter='${s}';render()">${s==='Pending Approval'?'Pending':s}${counts[s]!=null?` <span class="ct">${counts[s]}</span>`:''}</button>`).join('');
+  const filtered=state.orders.filter(o=>_orderFilter==='All'||o.status===_orderFilter);
+  const headBtns=`<div class="acts">${can('orders','c')?`<button class="btn primary sm" onclick="go('orders/new')">${svg('plus')}New order</button>`:''}<button class="icon-btn" onclick="toast('Filter applied')">${svg('filter')}</button></div>`;
+  let body;
+  if(isDesktop()){
+    const rows=filtered.map(o=>{const cls=orderChipClass(o.status);const over=o.grandTotal>(dist(o.distributorId).creditLimit||0)&&(o.status==='Pending Approval'||o.status==='Draft');return `<tr>
+      <td><b>${esc(o.no)}</b>${over?` <span class="pill red" style="font-size:10px">Over limit</span>`:''}</td>
+      <td>${esc(distName(o.distributorId))}</td><td class="muted">${esc(o.items.map(i=>i.name+' x'+i.qty).join(', '))}</td>
+      <td class="muted">${fmtDate(o.expectedDelivery)}</td><td class="amt">${inr(o.grandTotal)}</td>
+      <td><span class="pill ${cls}">${esc(shortStatus(o.status))}</span></td>
+      <td>${rowActs(can('orders','u')?`editOrder('${o.id}')`:null, can('orders','d')?`delOrder('${o.id}')`:null)}</td></tr>`;}).join('');
+    body=`<div class="card">${tbl(['Order','Distributor','Items','Delivery','Amount','Status',''],rows)}</div>`;
+  } else {
+    body=filtered.map(o=>{
+      const cls=orderChipClass(o.status);
+      const itemsTxt=o.items.map(i=>`${i.name} x${i.qty}`).join(', ');
+      const overLimit=o.grandTotal>(dist(o.distributorId).creditLimit||0) && (o.status==='Pending Approval'||o.status==='Draft');
+      const warn=overLimit?`<div class="warn" style="margin-top:8px">${svg('warn')}<span>Exceeds credit limit by ${inr(o.grandTotal-dist(o.distributorId).creditLimit)}</span></div>`:'';
+      return listCardHtml({tile:'green',icon:'bag', t:`<span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="white-space:nowrap">${esc(o.no)}</span><span class="pill ${cls}">${esc(shortStatus(o.status))}</span></span>`,
+        s:`<div style="margin-top:3px">${esc(distName(o.distributorId))}</div><div style="margin-top:2px;color:var(--muted)">${esc(itemsTxt)}</div>${warn}`,
+        right:`<div class="muted" style="font-size:12px;display:flex;align-items:center;gap:4px;justify-content:flex-end">${svg('clock',14)}${fmtDate(o.expectedDelivery).replace(/ /g,'\u00a0')}</div><div class="amt" style="margin-top:4px">${inr(o.grandTotal)}</div>`,
+        kebab:true, onEdit:`editOrder('${o.id}')`, onDelete:`delOrder('${o.id}')`});
+    }).join('')||emptyState('orders','No orders in this filter');
+  }
   $('#view').innerHTML=`
-    <div class="page-head"><div><h2>Orders</h2><p>${state.orders.length} orders this month · ${inr(kpis().pendingVal)} pending approval</p></div>
-      <div class="acts"><button class="icon-btn" onclick="toast('Filter applied')">${svg('filter')}</button></div></div>
+    <div class="page-head"><div><h2>Orders</h2><p>${state.orders.length} orders this month · ${inr(kpis().pendingVal)} pending approval</p></div>${headBtns}</div>
     <div class="chips">${chips}</div>
-    ${list||emptyState('orders','No orders in this filter')}
+    ${body}
     <div style="height:8px"></div>`;
 });
 function dist(id){ return state.distributors.find(d=>d.id===id)||{agencyName:'—',creditLimit:0,outstanding:0}; }
@@ -1023,46 +1138,59 @@ route('distributors', function(){
   if(!can('distributors','r')) return deniedPage('distributors');
   const counts={All:state.distributors.length, Due:state.distributors.filter(d=>d.outstanding>0).length, Expiring:state.distributors.filter(d=>{const days=(new Date(d.licenseExpiry)-new Date())/86400000;return days<=30&&days>=0;}).length};
   const chips=['All','Due','Expiring'].map(s=>`<button class="chip ${_distFilter===s?'active':''}" onclick="_distFilter='${s}';render()">${s==='All'?'All':s==='Due'?'Credit due':'Licence expiring'} <span class="ct">${counts[s]}</span></button>`).join('');
-  const list=state.distributors.filter(d=>{
+  const filtered=state.distributors.filter(d=>{
     if(_distFilter==='All') return true;
     if(_distFilter==='Due') return d.outstanding>0;
     if(_distFilter==='Expiring'){ const days=(new Date(d.licenseExpiry)-new Date())/86400000; return days<=30&&days>=0; }
-  }).map(d=>{
-    const pct=Math.min(100, (d.outstanding/d.creditLimit)*100);
-    const risk=pct<50?'green':pct<85?'amber':'red';
-    const days=Math.ceil((new Date(d.licenseExpiry)-new Date())/86400000);
-    const licStatus=d.licenseExpiry && days<=30?`<span class="pill amber">Licence: ${days}d</span>`: days<0?`<span class="pill red">Licence expired</span>`:`<span class="pill green">Licences valid</span>`;
-    const overdue= d.outstanding>d.creditLimit?`<span class="pill red">${inr(d.outstanding-d.creditLimit)} overdue</span>`:'';
-    const init=d.agencyName.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
-    const phone=`tel:${d.mobile}`;
-    const wa=`https://wa.me/91${d.mobile.replace(/\D/g,'').slice(-10)}`;
-    return `<div class="swipe" ontouchstart="swipeStart(event,this)" ontouchend="swipeEnd(event,this)">
-      <div class="swipe-actions"><button class="act edit" onclick="editDistributor('${d.id}')">${svg('edit')}Edit</button><button class="act del" onclick="delDistributor('${d.id}')">${svg('trash')}Delete</button></div>
-      <div class="swipe-inner"><div class="card" style="margin-bottom:12px">
-        <div style="display:flex;gap:14px;align-items:flex-start">
-          <span class="tile ${risk}" style="width:48px;height:48px;border-radius:14px;font-weight:800;font-size:16px;display:grid;place-items:center">${esc(init)}</span>
-          <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:17px">${esc(d.agencyName)}</div><div class="muted" style="font-size:14px">${esc(d.ownerName)}</div></div>
-          <button class="kebab" style="position:static" onclick="openCardMenu('editDistributor(\\'${d.id}\\')','delDistributor(\\'${d.id}\\')',this)">${svg('kebab')}</button>
-        </div>
-        <div class="muted" style="font-size:13px;margin:8px 0;display:flex;align-items:center;gap:5px">${svg('pin',14)}${esc(d.billingAddress)}, Maharashtra</div>
-        <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px">
-          <span><b>Outstanding</b> ${inr(d.outstanding)}</span><span class="muted">Limit ${inr(d.creditLimit)}</span>
-        </div>
-        <div class="bar"><i style="width:${pct}%;background:var(${risk==='green'?'--green':risk==='amber'?'--amber':'--red'})"></i></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-          ${licStatus}${overdue}
-          <span style="display:flex;gap:8px">
-            <a href="${phone}" class="icon-btn" style="width:40px;height:40px">${svg('phone')}</a>
-            <a href="${wa}" target="_blank" class="icon-btn" style="width:40px;height:40px;color:var(--green)">${svg('chat')}</a>
-          </span>
-        </div>
-      </div></div></div>`;
-  }).join('');
+  });
+  const headBtns=`<div class="acts">${can('distributors','c')?`<button class="btn primary sm" onclick="go('distributors/new')">${svg('plus')}Add</button>`:''}<button class="icon-btn" onclick="toast('Search distributors')">${svg('search')}</button></div>`;
+  let body;
+  if(isDesktop()){
+    const rows=filtered.map(d=>{const pct=Math.min(100,(d.outstanding/d.creditLimit)*100);const risk=pct<50?'green':pct<85?'amber':'red';const days=Math.ceil((new Date(d.licenseExpiry)-new Date())/86400000);const lic=days<0?'<span class="pill red">Expired</span>':days<=30?`<span class="pill amber">${days}d</span>`:'<span class="pill green">Valid</span>';return `<tr>
+      <td><b>${esc(d.agencyName)}</b><div class="muted" style="font-size:12px">${esc(d.ownerName)}</div></td>
+      <td class="muted">${esc(d.billingAddress)}</td>
+      <td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1;height:8px;min-width:60px"><i style="width:${pct}%;background:var(${risk==='green'?'--green':risk==='amber'?'--amber':'--red'})"></i></div><span class="muted" style="font-size:12px;white-space:nowrap">${inr(d.outstanding)}/${inr(d.creditLimit)}</span></div></td>
+      <td>${lic}</td>
+      <td><a href="tel:${d.mobile}" class="icon-btn" style="width:34px;height:34px;display:inline-grid;vertical-align:middle">${svg('phone')}</a> <a href="https://wa.me/91${d.mobile.replace(/\D/g,'').slice(-10)}" target="_blank" class="icon-btn" style="width:34px;height:34px;display:inline-grid;vertical-align:middle;color:var(--green)">${svg('chat')}</a></td>
+      <td>${rowActs(can('distributors','u')?`editDistributor('${d.id}')`:null, can('distributors','d')?`delDistributor('${d.id}')`:null)}</td></tr>`;}).join('');
+    body=`<div class="card">${tbl(['Distributor','Location','Credit used','Licence','Contact',''],rows)}</div>`;
+  } else {
+    body=filtered.map(d=>{
+      const pct=Math.min(100, (d.outstanding/d.creditLimit)*100);
+      const risk=pct<50?'green':pct<85?'amber':'red';
+      const days=Math.ceil((new Date(d.licenseExpiry)-new Date())/86400000);
+      const licStatus=d.licenseExpiry && days<=30?`<span class="pill amber">Licence: ${days}d</span>`: days<0?`<span class="pill red">Licence expired</span>`:`<span class="pill green">Licences valid</span>`;
+      const overdue= d.outstanding>d.creditLimit?`<span class="pill red">${inr(d.outstanding-d.creditLimit)} overdue</span>`:'';
+      const init=d.agencyName.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+      const phone=`tel:${d.mobile}`;
+      const wa=`https://wa.me/91${d.mobile.replace(/\D/g,'').slice(-10)}`;
+      return `<div class="swipe" ontouchstart="swipeStart(event,this)" ontouchend="swipeEnd(event,this)">
+        <div class="swipe-actions"><button class="act edit" onclick="editDistributor('${d.id}')">${svg('edit')}Edit</button><button class="act del" onclick="delDistributor('${d.id}')">${svg('trash')}Delete</button></div>
+        <div class="swipe-inner"><div class="card" style="margin-bottom:12px">
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <span class="tile ${risk}" style="width:48px;height:48px;border-radius:14px;font-weight:800;font-size:16px;display:grid;place-items:center">${esc(init)}</span>
+            <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:17px">${esc(d.agencyName)}</div><div class="muted" style="font-size:14px">${esc(d.ownerName)}</div></div>
+            <button class="kebab" style="position:static" onclick="openCardMenu('editDistributor(\\'${d.id}\\')','delDistributor(\\'${d.id}\\')',this)">${svg('kebab')}</button>
+          </div>
+          <div class="muted" style="font-size:13px;margin:8px 0;display:flex;align-items:center;gap:5px">${svg('pin',14)}${esc(d.billingAddress)}, Maharashtra</div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px">
+            <span><b>Outstanding</b> ${inr(d.outstanding)}</span><span class="muted">Limit ${inr(d.creditLimit)}</span>
+          </div>
+          <div class="bar"><i style="width:${pct}%;background:var(${risk==='green'?'--green':risk==='amber'?'--amber':'--red'})"></i></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            ${licStatus}${overdue}
+            <span style="display:flex;gap:8px">
+              <a href="${phone}" class="icon-btn" style="width:40px;height:40px">${svg('phone')}</a>
+              <a href="${wa}" target="_blank" class="icon-btn" style="width:40px;height:40px;color:var(--green)">${svg('chat')}</a>
+            </span>
+          </div>
+        </div></div></div>`;
+    }).join('')||emptyState('store','No distributors');
+  }
   $('#view').innerHTML=`
-    <div class="page-head"><div><h2>Distributors</h2><p>${counts.All} active retailers and dealers</p></div>
-      <div class="acts"><button class="icon-btn" onclick="toast('Search distributors')">${svg('search')}</button></div></div>
+    <div class="page-head"><div><h2>Distributors</h2><p>${counts.All} active retailers and dealers</p></div>${headBtns}</div>
     <div class="chips">${chips}</div>
-    ${list||emptyState('store','No distributors')}
+    ${body}
     <div style="height:8px"></div>`;
 });
 route('distributors/new', ()=>distForm(null));
@@ -1135,21 +1263,31 @@ route('invoices', function(){
   if(!can('invoices','r')) return deniedPage('invoices');
   const counts={All:state.invoices.length, Unpaid:state.invoices.filter(i=>i.status==='Unpaid').length, Paid:state.invoices.filter(i=>i.status==='Paid').length};
   const chips=['All','Unpaid','Paid'].map(s=>`<button class="chip ${_invFilter===s?'active':''}" onclick="_invFilter='${s}';render()">${s} <span class="ct">${counts[s]}</span></button>`).join('');
-  const list=state.invoices.filter(i=>_invFilter==='All'||i.status===_invFilter).map(inv=>{
-    const d=dist(inv.distributorId);
-    const dueDays=Math.ceil((new Date(inv.dueDate)-new Date())/86400000);
-    const pill = inv.status==='Paid'?'green': dueDays<0?'red':'amber';
-    const sub = inv.status==='Paid'?'Paid': dueDays<0?`${Math.abs(dueDays)} days overdue`:`due in ${dueDays} days`;
-    return listCardHtml({tile:'blue',icon:'doc', t:`<span style="display:inline-flex;align-items:center;gap:8px">${esc(inv.invoiceNo)}<span class="pill ${pill}">${sub}</span></span>`,
-      s:`${esc(d)} · ${fmtDate(inv.date)}`,
-      right:`<div class="amt">${inr(inv.grandTotal)}</div><div class="muted" style="font-size:12px">${inv.items.length} items</div>`,
-      kebab:true, onEdit:`go('invoices/view?id=${inv.id}')`, onDelete:`delInvoice('${inv.id}')`});
-  }).join('');
+  const filtered=state.invoices.filter(i=>_invFilter==='All'||i.status===_invFilter);
+  const headBtns=`<div class="acts">${can('invoices','c')?`<button class="btn primary sm" onclick="go('invoices/new')">${svg('plus')}New invoice</button>`:''}<button class="icon-btn" onclick="toast('Filter invoices')">${svg('filter')}</button></div>`;
+  let body;
+  if(isDesktop()){
+    const rows=filtered.map(inv=>{const dueDays=Math.ceil((new Date(inv.dueDate)-new Date())/86400000);const pill=inv.status==='Paid'?'green':dueDays<0?'red':'amber';const sub=inv.status==='Paid'?'Paid':dueDays<0?`${Math.abs(dueDays)}d overdue`:`due ${dueDays}d`;return `<tr>
+      <td><b>${esc(inv.invoiceNo)}</b></td><td>${esc(distName(inv.distributorId))}</td><td class="muted">${fmtDate(inv.date)}</td><td class="muted">${fmtDate(inv.dueDate)}</td>
+      <td class="amt">${inr(inv.grandTotal)}</td><td><span class="pill ${pill}">${sub}</span></td>
+      <td>${rowActs(`go('invoices/view?id=${inv.id}')`, can('invoices','d')?`delInvoice('${inv.id}')`:null)}</td></tr>`;}).join('');
+    body=`<div class="card">${tbl(['Invoice','Distributor','Date','Due','Amount','Status',''],rows)}</div>`;
+  } else {
+    body=filtered.map(inv=>{
+      const d=dist(inv.distributorId);
+      const dueDays=Math.ceil((new Date(inv.dueDate)-new Date())/86400000);
+      const pill = inv.status==='Paid'?'green': dueDays<0?'red':'amber';
+      const sub = inv.status==='Paid'?'Paid': dueDays<0?`${Math.abs(dueDays)} days overdue`:`due in ${dueDays} days`;
+      return listCardHtml({tile:'blue',icon:'doc', t:`<span style="display:inline-flex;align-items:center;gap:8px">${esc(inv.invoiceNo)}<span class="pill ${pill}">${sub}</span></span>`,
+        s:`${esc(d)} · ${fmtDate(inv.date)}`,
+        right:`<div class="amt">${inr(inv.grandTotal)}</div><div class="muted" style="font-size:12px">${inv.items.length} items</div>`,
+        kebab:true, onEdit:`go('invoices/view?id=${inv.id}')`, onDelete:`delInvoice('${inv.id}')`});
+    }).join('')||emptyState('doc','No invoices');
+  }
   $('#view').innerHTML=`
-    <div class="page-head"><div><h2>Invoices</h2><p>${counts.All} invoices · ${inr(state.invoices.filter(i=>i.status==='Unpaid').reduce((s,i)=>s+i.grandTotal,0))} outstanding</p></div>
-      <div class="acts"><button class="icon-btn" onclick="toast('Filter invoices')">${svg('filter')}</button></div></div>
+    <div class="page-head"><div><h2>Invoices</h2><p>${counts.All} invoices · ${inr(state.invoices.filter(i=>i.status==='Unpaid').reduce((s,i)=>s+i.grandTotal,0))} outstanding</p></div>${headBtns}</div>
     <div class="chips">${chips}</div>
-    ${list||emptyState('doc','No invoices')}
+    ${body}
     <div style="height:8px"></div>`;
 });
 let _invFilter='All';
@@ -1283,13 +1421,55 @@ function invoiceView(id){
         <div class="words">${esc(amountInWords(inv.grandTotal))}</div>
       </div>
       <div style="height:100px"></div>
-      <div style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(env(safe-area-inset-bottom)+12px);z-index:34;display:flex;gap:10px">
-        <a href="https://wa.me/?text=${encodeURIComponent('Invoice '+inv.invoiceNo+' from '+c.name+' — '+inr(inv.grandTotal))}" target="_blank" class="btn primary" style="flex:1.6">${svg('share')}Share on WhatsApp</a>
-        <button class="btn ghost" onclick="window.print()" aria-label="PDF">${svg('doc')}PDF</button>
-        <button class="btn ghost" onclick="window.print()" aria-label="Print">${svg('print')}</button>
+      <div style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(env(safe-area-inset-bottom)+12px);z-index:34;display:flex;gap:10px;align-items:center">
+        <a href="https://wa.me/?text=${encodeURIComponent('Invoice '+inv.invoiceNo+' from '+c.name+' — '+inr(inv.grandTotal))}" target="_blank" class="btn primary" style="flex:1.4">${svg('share')}Share on WhatsApp</a>
+        <button class="btn ghost" onclick="downloadInvoicePdf('${inv.id}')" aria-label="Download PDF" title="Download PDF">${svg('download')}</button>
+        <button class="btn ghost" onclick="emailInvoice('${inv.id}')" aria-label="Email" title="Email">${svg('mail')}</button>
+        <button class="btn ghost" onclick="window.print()" aria-label="Print" title="Print">${svg('print')}</button>
       </div>`;
   }
   paint(); window.paint=paint;
+}
+function invoicePrintDoc(inv){
+  const c=state.company, buyer=dist(inv.distributorId);
+  const rows=inv.items.map(i=>`<tr><td>${esc(i.name)}<br><small>${esc(i.packSize||'')} · ${i.qty} x ${inr(i.unitPrice)}${i.discount?`, ${i.discount}% off`:''} · GST ${i.gstSlab}%</small></td><td style="text-align:right">${inr(Math.round(i.qty*i.unitPrice*(1-(i.discount||0)/100)))}</td></tr>`).join('');
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(inv.invoiceNo)}</title>
+  <style>body{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#1A2B1D;margin:0;padding:36px;font-size:14px}
+  .head{display:flex;justify-content:space-between;border-bottom:2px solid #1D5B38;padding-bottom:12px;margin-bottom:14px}
+  .badge{background:#C4E3C9;color:#1E5B34;padding:5px 12px;border-radius:8px;font-weight:700;font-size:12px;letter-spacing:.05em}
+  .parties{display:flex;justify-content:space-between;gap:24px;margin-bottom:14px;flex-wrap:wrap}
+  .meta{font-size:13px;min-width:220px}.meta div{display:flex;justify-content:space-between;gap:16px;margin:3px 0}.meta b{text-align:right}
+  table{width:100%;border-collapse:collapse;margin:8px 0}td{padding:9px 0;border-bottom:1px solid #eee;vertical-align:top}small{color:#888}
+  .tot{margin-left:auto;max-width:320px;font-size:14px}.tot div{display:flex;justify-content:space-between;gap:16px;margin:3px 0}
+  .grand{border-top:2px solid #1A2B1D;margin-top:8px;padding-top:8px;font-size:20px;font-weight:800;color:#1D5B38}
+  .words{font-style:italic;color:#888;font-size:12px;margin-top:10px}
+  h2{margin:0 0 2px}.muted{color:#888}
+  @media print{body{padding:24px}}</style></head><body>
+  <div class="head"><div><h2>${esc(c.name)}</h2><div class="muted">GSTIN ${esc(c.gstin)} · ${esc(c.address)} · ${esc(c.phone)}</div></div><span class="badge">TAX INVOICE</span></div>
+  <div class="parties"><div><div class="muted"><b>BILL TO</b></div><b>${esc(buyer.agencyName)}</b><div class="muted">GSTIN ${esc(buyer.gstins||'')}<br>${esc(buyer.billingAddress||'')}</div></div>
+  <div class="meta"><div><span>Invoice No.</span><b>${esc(inv.invoiceNo)}</b></div><div><span>Date</span><b>${fmtDate(inv.date)}</b></div><div><span>Due</span><b>${fmtDate(inv.dueDate)}</b></div>${inv.orderId?`<div><span>Order</span><b>${esc(state.orders.find(o=>o.id===inv.orderId)?.no||'-')}</b></div>`:''}<div><span>E-way bill</span><b>${esc(inv.ewayBill||'-')}</b></div><div><span>Vehicle</span><b>${esc(inv.vehicle||'-')}</b></div></div></div>
+  <table><tbody>${rows}</tbody></table>
+  <div class="tot"><div><span>Taxable value</span><span>${inr(inv.taxableValue)}</span></div><div><span>CGST</span><span>${inr(inv.cgst)}</span></div><div><span>SGST</span><span>${inr(inv.sgst)}</span></div>${inv.igst?`<div><span>IGST</span><span>${inr(inv.igst)}</span></div>`:''}<div><span>Round off</span><span>${inr(inv.roundOff)}</span></div>
+  <div class="grand"><span>Grand total</span><span>${inr(inv.grandTotal)}</span></div></div>
+  <div class="words">${esc(amountInWords(inv.grandTotal))}</div>
+  <script>window.onload=function(){setTimeout(function(){window.print();},350);}<\/script>
+  </body></html>`;
+}
+function downloadInvoicePdf(id){
+  const inv=state.invoices.find(x=>x.id===id); if(!inv) return;
+  const w=window.open('','_blank');
+  if(!w){ toast('Allow popups to download PDF'); return; }
+  w.document.write(invoicePrintDoc(inv)); w.document.close();
+  audit('export','invoice',inv.invoiceNo,null,{format:'PDF'});
+  toast('Opening print dialog — choose "Save as PDF"');
+}
+function emailInvoice(id){
+  const inv=state.invoices.find(x=>x.id===id); if(!inv) return;
+  const buyer=dist(inv.distributorId);
+  const subj='Invoice '+inv.invoiceNo+' from '+state.company.name;
+  const body='Dear '+esc(buyer.ownerName||'')+',\n\nPlease find your invoice details:\n\nInvoice: '+inv.invoiceNo+'\nDate: '+fmtDate(inv.date)+'\nDue: '+fmtDate(inv.dueDate)+'\nGrand total: '+inr(inv.grandTotal)+'\n\n'+amountInWords(inv.grandTotal)+'\n\nRegards,\n'+state.company.name;
+  window.location.href='mailto:'+(buyer.email||'')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  toast('Opening email…');
 }
 function delInvoiceRef(){ /* placeholder */ }
 
@@ -1449,24 +1629,112 @@ function delTxn(id){
 /* ============================================================
    EMPLOYEES
    ============================================================ */
+let _empTab='Directory';
 route('employees', function(){
   if(!can('employees','r')) return deniedPage('employees');
+  const tabs=['Directory','Attendance','Payroll','Leave'];
+  const tabbar=`<div class="tab-bar">${tabs.map(t=>`<button class="${_empTab===t?'on':''}" onclick="_empTab='${t}';render()">${t}</button>`).join('')}</div>`;
   const active=state.employees.filter(e=>e.status==='active').length;
-  const list=state.employees.map(e=>{
-    const init=e.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
-    const att=state.attendance.find(a=>a.employeeId===e.id && a.date===today());
-    return `<div class="swipe" ontouchstart="swipeStart(event,this)" ontouchend="swipeEnd(event,this)">
-      <div class="swipe-actions">${can('employees','u')?`<button class="act edit" onclick="editEmployee('${e.id}')">${svg('edit')}Edit</button>`:''}${can('employees','d')?`<button class="act del" onclick="delEmployee('${e.id}')">${svg('trash')}Delete</button>`:''}</div>
-      <div class="swipe-inner"><div class="list-card">
-        <span class="tile green" style="width:48px;height:48px;border-radius:14px;font-weight:800;font-size:16px;display:grid;place-items:center">${esc(init)}</span>
-        <div class="main"><div class="t">${esc(e.name)}</div><div class="s">${esc(e.designation)} · ${esc(e.empId)} · ${esc(e.territory)}</div></div>
-        <div class="right">${statusPill(e.status)}${att?`<div class="muted" style="font-size:12px;margin-top:4px">${svg('clock',12)}${att.checkIn} – ${att.checkOut||'in'}</div>`:''}</div>
-      </div></div></div>`;
-  }).join('');
-  $('#view').innerHTML=`<div class="page-head"><div><h2>Employees</h2><p>${active} active · ${state.employees.length} total</p></div>
-    <div class="acts">${can('employees','c')?`<button class="icon-btn" onclick="go('employees/new')">${svg('plus')}</button>`:''}</div></div>
-    ${list||emptyState('users','No employees')}<div style="height:8px"></div>`;
+  let body='', acts='';
+  if(_empTab==='Directory'){
+    if(can('employees','c')) acts=`<button class="btn primary sm" onclick="go('employees/new')">${svg('plus')}Add employee</button>`;
+    if(isDesktop()){
+      const rows=state.employees.map(e=>{const att=state.attendance.find(a=>a.employeeId===e.id&&a.date===today());return `<tr><td><b>${esc(e.name)}</b><div class="muted" style="font-size:12px">${esc(e.empId)}</div></td><td>${esc(e.designation)}</td><td>${esc(ROLES[e.role]?ROLES[e.role].label.split(' / ')[0]:e.role)}</td><td class="muted">${esc(e.territory)}</td><td>${inr(e.baseSalary)}</td><td>${statusPill(e.status)}</td><td>${att?`${esc(att.checkIn)} <span class="pill ${att.checkOut?'gray':'green'}" style="font-size:10px">${att.checkOut?'out':'in'}</span>`:'<span class="muted">—</span>'}</td><td>${rowActs(can('employees','u')?`editEmployee('${e.id}')`:null, can('employees','d')?`delEmployee('${e.id}')`:null)}</td></tr>`;}).join('');
+      body=`<div class="card">${tbl(['Employee','Designation','Role','Territory','Salary','Status','Today',''],rows)}</div>`;
+    } else {
+      body=state.employees.map(e=>{const init=e.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();const att=state.attendance.find(a=>a.employeeId===e.id&&a.date===today());return `<div class="swipe" ontouchstart="swipeStart(event,this)" ontouchend="swipeEnd(event,this)"><div class="swipe-actions">${can('employees','u')?`<button class="act edit" onclick="editEmployee('${e.id}')">${svg('edit')}Edit</button>`:''}${can('employees','d')?`<button class="act del" onclick="delEmployee('${e.id}')">${svg('trash')}Delete</button>`:''}</div><div class="swipe-inner"><div class="list-card"><span class="tile green" style="width:48px;height:48px;border-radius:14px;font-weight:800;font-size:16px;display:grid;place-items:center">${esc(init)}</span><div class="main"><div class="t">${esc(e.name)}</div><div class="s">${esc(e.designation)} · ${esc(e.empId)} · ${esc(e.territory)}</div></div><div class="right">${statusPill(e.status)}${att?`<div class="muted" style="font-size:12px;margin-top:4px">${svg('clock',12)}${att.checkIn} – ${att.checkOut||'in'}</div>`:''}</div></div></div></div>`;}).join('')||emptyState('users','No employees');
+    }
+  } else if(_empTab==='Attendance'){ body=attendanceView(); }
+  else if(_empTab==='Payroll'){ body=payrollView(); }
+  else { body=leaveView(); }
+  const sub=_empTab==='Directory'?active+' active · '+state.employees.length+' total':_empTab==='Attendance'?'GPS check-in & today\u2019s attendance':_empTab==='Payroll'?'Salary, advances & commission':'Leave requests & approvals';
+  $('#view').innerHTML=`<div class="page-head"><div><h2>Employees</h2><p>${sub}</p></div><div class="acts">${acts}</div></div>${tabbar}${body}<div style="height:8px"></div>`;
 });
+
+/* Attendance */
+function attendanceView(){
+  const me=state.employees.find(e=>e.name===state.user.name);
+  const myAtt=me?state.attendance.find(a=>a.employeeId===me.id&&a.date===today()):null;
+  let hero='';
+  if(me && me.status==='active'){
+    const statusTxt=myAtt?(myAtt.checkOut?('Checked out at '+myAtt.checkOut):('Checked in at '+myAtt.checkIn)):'Not checked in today';
+    hero=`<div class="checkin-hero"><div class="lbl">${esc(fmtDay(today()))} · ${esc(me.name)}</div><div class="tm">${esc(statusTxt)}</div><div class="acts">${myAtt&&!myAtt.checkOut?`<button class="btn amber" onclick="checkOut()">${svg('clock')}Check out</button>`:`<button class="btn amber" onclick="checkIn()">${svg('clock')}Check in</button>`}</div>${myAtt&&myAtt.gps?`<div style="font-size:12px;margin-top:10px;opacity:.85;display:flex;align-items:center;gap:5px">${svg('pin',12)}GPS ${esc(myAtt.gps)}</div>`:''}</div>`;
+  }
+  const todayList=state.attendance.filter(a=>a.date===today());
+  let list;
+  if(isDesktop()){
+    const rows=todayList.map(a=>{const e=state.employees.find(x=>x.id===a.employeeId);return `<tr><td><b>${esc(e?e.name:'—')}</b></td><td>${esc(e?e.designation:'')}</td><td class="muted">${esc(e?e.territory:'')}</td><td>${esc(a.checkIn)}</td><td>${a.checkOut?esc(a.checkOut):'<span class="pill green">In</span>'}</td><td class="muted">${esc(a.gps||'—')}</td></tr>`;}).join('');
+    list=`<div class="card">${tbl(['Employee','Designation','Territory','Check in','Check out','GPS'],rows)}</div>`;
+  } else {
+    list=todayList.map(a=>{const e=state.employees.find(x=>x.id===a.employeeId);const init=e?e.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase():'?';return `<div class="att-row"><div class="av">${esc(init)}</div><div class="mn"><div class="t">${esc(e?e.name:'—')}</div><div class="s">${esc(e?e.designation:'')} · ${esc(e?e.territory:'')}</div></div><div style="text-align:right"><div style="font-weight:700">${esc(a.checkIn)} – ${esc(a.checkOut||'in')}</div>${a.checkOut?'':`<span class="pill green" style="font-size:11px">Active</span>`}</div></div>`;}).join('')||emptyState('clock','No check-ins today');
+  }
+  return `${hero}<div class="sec-head" style="margin-top:8px"><h3>Today's attendance</h3><span class="muted" style="font-size:13px">${todayList.length} checked in</span></div>${list}`;
+}
+function _doCheckIn(me,tm,gps){
+  const existing=state.attendance.find(a=>a.employeeId===me.id&&a.date===today());
+  if(existing){ existing.checkIn=tm; existing.checkOut=null; existing.gps=gps; }
+  else { state.attendance.unshift({id:uid('a'),employeeId:me.id,date:today(),checkIn:tm,checkOut:null,gps}); }
+  audit('create','attendance',me.empId,null,{checkIn:tm,gps}); persist(); toast('Checked in at '+tm); render();
+}
+function checkIn(){
+  const me=state.employees.find(e=>e.name===state.user.name); if(!me){ toast('No employee profile for current user'); return; }
+  const tm=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>_doCheckIn(me,tm,p.coords.latitude.toFixed(4)+','+p.coords.longitude.toFixed(4)), ()=>_doCheckIn(me,tm,'—'), {timeout:6000,maximumAge:60000}); }
+  else _doCheckIn(me,tm,'—');
+}
+function checkOut(){
+  const me=state.employees.find(e=>e.name===state.user.name); if(!me) return;
+  const att=state.attendance.find(a=>a.employeeId===me.id&&a.date===today());
+  if(!att){ toast('You have not checked in today'); return; }
+  const before={...att}; att.checkOut=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  audit('update','attendance',me.empId,before,{checkOut:att.checkOut}); persist(); toast('Checked out at '+att.checkOut); render();
+}
+
+/* Payroll */
+function empCommission(emp){
+  const rate=0.02;
+  const orders=state.orders.filter(o=>o.salesperson===emp.name && (o.status==='Delivered'||o.status==='Confirmed'));
+  return Math.round(orders.reduce((s,o)=>s+o.grandTotal,0)*rate);
+}
+function empAdvances(emp){ return (state.advances||[]).filter(a=>a.employeeId===emp.id).reduce((s,a)=>s+a.amount,0); }
+function payrollView(){
+  const month=new Date().toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+  const rows=state.employees.filter(e=>e.status==='active').map(e=>{const comm=empCommission(e);const adv=empAdvances(e);const net=e.baseSalary+comm-adv;return {e,comm,adv,net};});
+  const t=rows.reduce((s,r)=>({salary:s.salary+r.e.baseSalary,comm:s.comm+r.comm,adv:s.adv+r.adv,net:s.net+r.net}),{salary:0,comm:0,adv:0,net:0});
+  const summary=`<div class="pay-summary"><div class="card"><div class="muted" style="font-size:13px">Total base salary</div><div style="font-size:20px;font-weight:800;margin-top:4px">${inr(t.salary)}</div></div><div class="card"><div class="muted" style="font-size:13px">Commission (2%)</div><div style="font-size:20px;font-weight:800;color:var(--green);margin-top:4px">${inr(t.comm)}</div></div><div class="card"><div class="muted" style="font-size:13px">Advances / loans</div><div style="font-size:20px;font-weight:800;color:var(--red);margin-top:4px">${inr(t.adv)}</div></div></div>`;
+  let body;
+  if(isDesktop()){
+    const trs=rows.map(r=>`<tr><td><b>${esc(r.e.name)}</b><div class="muted" style="font-size:12px">${esc(r.e.empId)}</div></td><td>${esc(r.e.designation)}</td><td>${inr(r.e.baseSalary)}</td><td style="color:${r.comm?'var(--green)':'var(--muted)'}">${inr(r.comm)}</td><td style="color:${r.adv?'var(--red)':'var(--muted)'}">${inr(r.adv)}</td><td class="amt">${inr(r.net)}</td><td>${can('employees','u')||state.role==='super_admin'?`<button class="btn ghost sm" onclick="addAdvance('${r.e.id}')">+ Advance</button>`:''}</td></tr>`).join('');
+    body=`<div class="card">${tbl(['Employee','Designation','Base','Commission','Advances','Net payable',''],trs)}</div>`;
+  } else {
+    body=rows.map(r=>{const init=r.e.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();return `<div class="list-card"><div class="av" style="width:44px;height:44px;border-radius:12px;background:var(--green-100);color:var(--green);font-weight:800;display:grid;place-items:center;flex:none">${esc(init)}</div><div class="main"><div class="t">${esc(r.e.name)}</div><div class="s">Base ${inr(r.e.baseSalary)} · Comm ${inr(r.comm)} · Adv ${inr(r.adv)}</div></div><div class="right"><div class="amt">${inr(r.net)}</div>${can('employees','u')||state.role==='super_admin'?`<button class="btn ghost sm" style="margin-top:4px" onclick="addAdvance('${r.e.id}')">+ Advance</button>`:''}</div></div>`;}).join('')||emptyState('users','No active employees');
+  }
+  return `${summary}<div class="sec-head" style="margin-top:16px"><h3>Payroll</h3><span class="muted" style="font-size:13px">${month} · 2% commission on delivered/confirmed orders</span></div>${body}`;
+}
+function addAdvance(empId){
+  const e=state.employees.find(x=>x.id===empId); if(!e) return;
+  openSheet(`<div class="grip"></div><h3>Salary advance / loan</h3><p>${esc(e.name)} · outstanding advances ${inr(empAdvances(e))}</p><div class="form-grid"><div class="field"><label>Amount (₹) <span class="req">*</span></label><input type="number" id="adv_amt" placeholder="5000"/></div><div class="field"><label>Reason</label><input id="adv_reason" placeholder="Personal / medical / etc"/></div></div><div class="acts" style="margin-top:16px"><button class="btn ghost" style="flex:1" onclick="closeSheet()">Cancel</button><button class="btn primary" style="flex:1.4" onclick="saveAdvance('${empId}')">Add advance</button></div>`);
+}
+function saveAdvance(empId){ const amt=+$('#adv_amt').value||0; if(amt<=0){toast('Enter amount');return;} const reason=$('#adv_reason').value.trim(); state.advances.push({id:uid('adv'),employeeId:empId,amount:amt,date:today(),reason}); audit('create','advance',state.employees.find(x=>x.id===empId).empId,null,{amount:amt,reason}); persist(); closeSheet(); toast('Advance recorded'); render(); }
+
+/* Leave */
+function leaveView(){
+  const list=(state.leaves||[]).slice().sort((a,b)=>a.date<b.date?1:-1);
+  const canApprove=state.role==='super_admin'||state.role==='accountant';
+  let body;
+  if(isDesktop()){
+    const rows=list.map(l=>{const e=state.employees.find(x=>x.id===l.employeeId);return `<tr><td><b>${esc(e?e.name:'—')}</b></td><td class="muted">${fmtDate(l.date)}</td><td>${esc(l.type)}</td><td class="muted">${esc(l.reason||'')}</td><td>${fmtDate(l.from)}–${fmtDate(l.to)}</td><td>${statusPill(l.status)}</td><td>${l.status==='Pending'&&canApprove?`<button class="btn ghost sm" style="color:var(--green);border-color:var(--green)" onclick="approveLeave('${l.id}',true)">Approve</button> <button class="btn ghost sm" style="color:var(--red);border-color:var(--red)" onclick="approveLeave('${l.id}',false)">Reject</button>`:''}</td></tr>`;}).join('');
+    body=`<div class="card">${tbl(['Employee','Applied','Type','Reason','Dates','Status',''],rows)}</div>`;
+  } else {
+    body=list.map(l=>{const e=state.employees.find(x=>x.id===l.employeeId);return `<div class="list-card"><div class="main" style="flex:1;min-width:0"><div class="t">${esc(e?e.name:'—')}</div><div class="s">${esc(l.type)} · ${fmtDate(l.from)}–${fmtDate(l.to)}</div>${l.reason?`<div class="s">${esc(l.reason)}</div>`:''}</div><div class="right">${statusPill(l.status)}${l.status==='Pending'&&canApprove?`<div style="margin-top:6px;display:flex;gap:6px"><button class="btn ghost sm" style="color:var(--green);border-color:var(--green)" onclick="approveLeave('${l.id}',true)">Approve</button><button class="btn ghost sm" style="color:var(--red);border-color:var(--red)" onclick="approveLeave('${l.id}',false)">Reject</button></div>`:''}</div></div>`;}).join('')||emptyState('doc','No leave requests');
+  }
+  return `<div style="margin-bottom:12px"><button class="btn ghost sm" onclick="requestLeave()">${svg('plus')}Request leave</button></div>${body}`;
+}
+function requestLeave(){
+  openSheet(`<div class="grip"></div><h3>Request leave</h3><div class="form-grid" style="margin-top:8px"><div class="field"><label>Type</label><select id="lv_type"><option>Casual</option><option>Sick</option><option>Earned</option><option>Unpaid</option></select></div><div class="row2"><div class="field"><label>From</label><input type="date" id="lv_from" value="${today()}"/></div><div class="field"><label>To</label><input type="date" id="lv_to" value="${today()}"/></div></div><div class="field"><label>Reason</label><textarea id="lv_reason" rows="2" placeholder="Reason for leave"></textarea></div></div><div class="acts" style="margin-top:16px"><button class="btn ghost" style="flex:1" onclick="closeSheet()">Cancel</button><button class="btn primary" style="flex:1.4" onclick="saveLeave()">Submit</button></div>`);
+}
+function saveLeave(){ const me=state.employees.find(e=>e.name===state.user.name); if(!me){toast('No employee profile');return;} const from=$('#lv_from').value,to=$('#lv_to').value,reason=$('#lv_reason').value.trim(),type=$('#lv_type').value; state.leaves.push({id:uid('lv'),employeeId:me.id,date:today(),from,to,type,reason,status:'Pending'}); audit('create','leave',me.empId,null,{type,from,to}); persist(); closeSheet(); toast('Leave requested'); render(); }
+function approveLeave(id,ok){ const l=state.leaves.find(x=>x.id===id); if(!l) return; const before={...l}; l.status=ok?'Approved':'Rejected'; audit('update','leave',l.id,before,{status:l.status}); persist(); toast(ok?'Leave approved':'Leave rejected'); render(); }
 route('employees/new', ()=>empForm(null));
 route('employees/edit', ()=>empForm(getParam('id')));
 function empForm(editId){
@@ -1522,24 +1790,56 @@ function delEmployee(id){
 route('inventory', function(){
   if(!can('inventory','r')) return deniedPage('inventory');
   const low=state.products.filter(p=>p.stock<p.reorderLevel);
-  const list=state.products.map(p=>{
-    const risk=p.stock<p.reorderLevel?'red':'green';
-    const pct=Math.min(100,(p.stock/(p.reorderLevel*2))*100);
-    return `<div class="swipe" ontouchstart="swipeStart(event,this)" ontouchend="swipeEnd(event,this)">
-      <div class="swipe-actions">${can('inventory','u')?`<button class="act edit" onclick="editProduct('${p.id}')">${svg('edit')}Edit</button>`:''}${can('inventory','d')?`<button class="act del" onclick="delProduct('${p.id}')">${svg('trash')}Delete</button>`:''}</div>
-      <div class="swipe-inner"><div class="list-card">
-        <span class="tile ${p.type==='Seed'?'green':p.type==='Pesticide'?'red':'amber'}">${svg('box')}</span>
-        <div class="main"><div class="t">${esc(p.name)} <span class="pill gray" style="font-size:10px">${esc(p.type)}</span></div>
-        <div class="s">${esc(p.packSize)} · Batch ${esc(p.batch)} · Exp ${esc(p.expiry).slice(5)} · ${inr(p.unitPrice)} · GST ${p.gstSlab}%</div>
-        <div class="bar" style="margin-top:8px;height:6px"><i style="width:${pct}%;background:var(--${risk})"></i></div>
-        <div class="s" style="margin-top:4px">${p.stock} in stock · reorder at ${p.reorderLevel}</div></div>
-        <div class="right">${p.stock<p.reorderLevel?`<span class="pill red">Low</span>`:`<span class="pill green">OK</span>`}</div>
-      </div></div></div>`;
-  }).join('');
-  $('#view').innerHTML=`<div class="page-head"><div><h2>Inventory</h2><p>${state.products.length} products · ${low.length} low stock</p></div>
-    <div class="acts">${can('inventory','c')?`<button class="icon-btn" onclick="go('inventory/new')">${svg('plus')}</button>`:''}</div></div>
-    ${list||emptyState('box','No products')}<div style="height:8px"></div>`;
+  const headBtns=`<div class="acts">${can('inventory','c')?`<button class="btn primary sm" onclick="go('inventory/new')">${svg('plus')}Add product</button>`:''}</div>`;
+  let body;
+  if(isDesktop()){
+    const rows=state.products.map(p=>{const lowP=p.stock<p.reorderLevel;return `<tr>
+      <td><b>${esc(p.name)}</b><div class="muted" style="font-size:12px">${esc(p.type)} · ${esc(p.packSize)}</div></td>
+      <td class="muted">${esc(p.batch)}</td><td class="muted">${fmtDate(p.expiry)}</td>
+      <td>${inr(p.unitPrice)}</td><td>GST ${p.gstSlab}%</td>
+      <td><b>${p.stock}</b> <span class="muted" style="font-size:12px">/ reorder ${p.reorderLevel}</span></td>
+      <td>${lowP?'<span class="pill red">Low</span>':'<span class="pill green">OK</span>'}</td>
+      <td><div class="row-acts">${can('inventory','u')?`<button class="e" onclick="adjustStock('${p.id}')" title="Adjust stock">${svg('arrowUp')}</button>`:''}${can('inventory','u')?`<button class="e" onclick="editProduct('${p.id}')" title="Edit">${svg('edit')}</button>`:''}${can('inventory','d')?`<button class="d" onclick="delProduct('${p.id}')">${svg('trash')}</button>`:''}</div></td></tr>`;}).join('');
+    body=`<div class="card">${tbl(['Product','Batch','Expiry','Price','GST','Stock','Status',''],rows)}</div>`;
+  } else {
+    body=state.products.map(p=>{
+      const risk=p.stock<p.reorderLevel?'red':'green';
+      const pct=Math.min(100,(p.stock/(p.reorderLevel*2))*100);
+      return `<div class="swipe" ontouchstart="swipeStart(event,this)" ontouchend="swipeEnd(event,this)">
+        <div class="swipe-actions">${can('inventory','u')?`<button class="act edit" onclick="editProduct('${p.id}')">${svg('edit')}Edit</button>`:''}${can('inventory','d')?`<button class="act del" onclick="delProduct('${p.id}')">${svg('trash')}Delete</button>`:''}</div>
+        <div class="swipe-inner"><div class="list-card">
+          <span class="tile ${p.type==='Seed'?'green':p.type==='Pesticide'?'red':'amber'}">${svg('box')}</span>
+          <div class="main"><div class="t">${esc(p.name)} <span class="pill gray" style="font-size:10px">${esc(p.type)}</span></div>
+          <div class="s">${esc(p.packSize)} · Batch ${esc(p.batch)} · Exp ${esc(p.expiry).slice(5)} · ${inr(p.unitPrice)} · GST ${p.gstSlab}%</div>
+          <div class="bar" style="margin-top:8px;height:6px"><i style="width:${pct}%;background:var(--${risk})"></i></div>
+          <div class="s" style="margin-top:4px;display:flex;justify-content:space-between"><span>${p.stock} in stock · reorder ${p.reorderLevel}</span>${can('inventory','u')?`<button class="btn ghost sm" style="padding:3px 10px;min-height:0" onclick="adjustStock('${p.id}')">Adjust</button>`:''}</div></div>
+          <div class="right">${p.stock<p.reorderLevel?`<span class="pill red">Low</span>`:`<span class="pill green">OK</span>`}</div>
+        </div></div></div>`;
+    }).join('')||emptyState('box','No products');
+  }
+  $('#view').innerHTML=`<div class="page-head"><div><h2>Inventory</h2><p>${state.products.length} products · ${low.length} low stock</p></div>${headBtns}</div>
+    ${low.length?`<div class="warn" style="margin-bottom:12px">${svg('warn')}<span>${low.length} products below reorder level — restock soon.</span></div>`:''}
+    ${body}<div style="height:8px"></div>`;
 });
+function adjustStock(id){
+  const p=state.products.find(x=>x.id===id); if(!p) return;
+  openSheet(`<div class="grip"></div><h3>Adjust stock — ${esc(p.name)}</h3><p>Current stock: <b>${p.stock}</b> ${esc(p.packSize)}</p>
+    <div class="form-grid">
+      <div class="field"><label>Adjustment type <span class="req">*</span></label><select id="st_dir"><option value="in">Stock in (purchase/restock)</option><option value="out">Stock out (damage/sampling/adjustment)</option></select></div>
+      <div class="field"><label>Quantity <span class="req">*</span></label><input type="number" id="st_qty" placeholder="10"/></div>
+      <div class="field"><label>Reason</label><input id="st_reason" placeholder="New batch / damaged / sample given"/></div>
+    </div>
+    <div class="acts" style="margin-top:16px"><button class="btn ghost" style="flex:1" onclick="closeSheet()">Cancel</button><button class="btn primary" style="flex:1.4" onclick="saveAdjust('${id}')">Apply</button></div>`);
+}
+function saveAdjust(id){
+  const p=state.products.find(x=>x.id===id); if(!p) return;
+  const dir=$('#st_dir').value, qty=Math.abs(+$('#st_qty').value||0), reason=$('#st_reason').value.trim();
+  if(qty<=0){ toast('Enter a valid quantity'); return; }
+  const before={...p};
+  if(dir==='in') p.stock+=qty; else p.stock=Math.max(0,p.stock-qty);
+  audit('update','product',p.name,before,{stock:p.stock,adjust:dir,qty,reason});
+  persist(); closeSheet(); toast('Stock '+(dir==='in'?'added':'removed')); render();
+}
 route('inventory/new', ()=>prodForm(null));
 route('inventory/edit', ()=>prodForm(getParam('id')));
 function prodForm(editId){
@@ -1637,6 +1937,11 @@ route('more', function(){
       <div class="form-grid">${Object.keys(ROLES).map(r=>`<button class="btn ${state.role===r?'primary':'ghost'} block" style="justify-content:flex-start" onclick="switchRole('${r}')">${svg('users')}${ROLES[r].label}${state.role===r?' ✓':''}</button>`).join('')}</div>
     </div>
     <div class="card" style="margin-bottom:12px">
+      <h3 class="h-l" style="margin-bottom:10px">Permissions matrix</h3>
+      <div class="muted" style="font-size:13px;margin-bottom:10px">C=Create · R=Read · U=Update · D=Delete. The sidebar hides modules a role can't read.</div>
+      ${permMatrix()}
+    </div>
+    <div class="card" style="margin-bottom:12px">
       <h3 class="h-l" style="margin-bottom:10px">Company / Seller details</h3>
       <div class="inv-row"><span class="l">Name</span><span class="v">${esc(state.company.name)}</span></div>
       <div class="inv-row"><span class="l">GSTIN</span><span class="v">${esc(state.company.gstin)}</span></div>
@@ -1652,7 +1957,16 @@ route('more', function(){
       <button class="btn ghost danger sm" onclick="resetData()">Reset to seed data</button></div>
     </div>`;
 });
-function switchRole(r){ state.role=r; const e=state.employees.find(x=>x.name===state.user.name); if(e) e.role=r; persist(); buildUser(); toast('Role: '+ROLES[r].label); render(); }
+function switchRole(r){ state.role=r; const e=state.employees.find(x=>x.name===state.user.name); if(e) e.role=r; persist(); buildUser(); buildNav(); toast('Role: '+ROLES[r].label); 
+  if(r==='employee' && (currentRoute()==='dashboard'||currentRoute()==='more')){ _empTab='Attendance'; go('employees'); } else render(); }
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function permMatrix(){
+  const mods=['orders','distributors','invoices','accounts','employees','inventory','reports'];
+  const roles=Object.keys(ROLES);
+  const head=['Module',...roles.map(r=>ROLES[r].label.split(' / ')[0])];
+  const rows=mods.map(m=>`<tr><td><b>${cap(m)}</b></td>${roles.map(r=>{const p=(PERMS[r][m])||{};const hasAny=p.c||p.r||p.u||p.d;const s=`${p.c?'C':'·'}${p.r?'R':'·'}${p.u?'U':'·'}${p.d?'D':'·'}`;return `<td style="font-family:monospace;font-size:12px;letter-spacing:1px;color:${hasAny?'var(--ink)':'var(--muted)'}">${s}</td>`;}).join('')}</tr>`).join('');
+  return tbl(head,rows);
+}
 function editCompany(){
   const c=state.company;
   openSheet(`<div class="grip"></div><h3>Edit company</h3><div class="form-grid" style="margin-top:8px">
@@ -1681,6 +1995,11 @@ route('search', function(){
 function init(){
   loadState(); buildNav(); buildUser();
   window.addEventListener('hashchange', render);
+  let _desk=isDesktop();
+  window.addEventListener('resize', ()=>{ const d=isDesktop(); if(d!==_desk){ _desk=d; render(); } });
+  if(!location.hash || location.hash==='#/' || location.hash==='#/dashboard'){
+    if(state.role==='employee'){ _empTab='Attendance'; setTimeout(()=>go('employees'),0); }
+  }
   render();
   if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 }
